@@ -445,6 +445,15 @@ test_uninstall() {
 	expect "deleting the plugin removes every option" "$(wp_cli option list --search='tkwatchdog*' --field=option_name | wc -l | tr -d ' ')" "0"
 	expect_lacks "and leaves nothing scheduled" "$(wp_cli cron event list --field=hook)" "tkwatchdog"
 
+	# One command that switches the plugin off and deletes it: the plugin's
+	# code is still loaded while WordPress removes it.
+	deploy >/dev/null
+	wp_cli plugin activate "${SLUG}" >/dev/null
+	wp_php "t_reset(); t_run( null, 'cli', true );" >/dev/null
+	wp_cli plugin uninstall "${SLUG}" --deactivate >/dev/null
+	expect "deleting it while it is still loaded removes every option as well" "$(wp_cli option list --search='tkwatchdog*' --field=option_name | wc -l | tr -d ' ')" "0"
+	expect_lacks "and leaves nothing scheduled either" "$(wp_cli cron event list --field=hook)" "tkwatchdog"
+
 	deploy >/dev/null
 	wp_cli plugin activate "${SLUG}" >/dev/null
 	expect_has "activating again schedules the run" "$(wp_cli cron event list --field=hook)" "tkwatchdog_tick"

@@ -194,6 +194,13 @@ class TKWatchdog_Events {
 	 * @param string $plugin Plugin file, relative to the plugins folder.
 	 */
 	public static function plugin_deactivated( $plugin ) {
+		// Nothing to remember about this plugin itself. Writing here would
+		// also bring the option back after uninstall.php removed it, when
+		// one WP-CLI command switches the plugin off and deletes it.
+		if ( TKWATCHDOG_BASENAME === $plugin ) {
+			return;
+		}
+
 		$actor = self::actor();
 		if ( '' === $actor ) {
 			return;
