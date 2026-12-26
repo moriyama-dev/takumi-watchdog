@@ -1,0 +1,102 @@
+.tkwatchdog-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	margin: 16px 0;
+	max-width: 1000px;
+	padding: 8px 20px 16px;
+}
+
+.tkwatchdog-headline {
+	align-items: center;
+	display: flex;
+	font-size: 16px;
+	font-weight: 600;
+	gap: 10px;
+}
+
+.tkwatchdog-dot {
+	background: #8c8f94;
+	border-radius: 50%;
+	display: inline-block;
+	flex: none;
+	height: 12px;
+	width: 12px;
+}
+
+.tkwatchdog-is-ok .tkwatchdog-dot { background: #00a32a; }
+.tkwatchdog-is-warning .tkwatchdog-dot { background: #dba617; }
+.tkwatchdog-is-critical .tkwatchdog-dot { background: #d63638; }
+.tkwatchdog-is-unknown .tkwatchdog-dot { background: #8c8f94; }
+
+.tkwatchdog-facts {
+	display: grid;
+	gap: 4px 16px;
+	grid-template-columns: max-content 1fr;
+}
+
+.tkwatchdog-facts dt { color: #50575e; }
+.tkwatchdog-facts dd { margin: 0; }
+
+.tkwatchdog-inline { display: inline-block; margin: 4px 8px 4px 0; }
+
+.tkwatchdog-checks th[scope="row"] { font-weight: 400; width: 34%; }
+.tkwatchdog-checks td,
+.tkwatchdog-checks th { vertical-align: top; }
+
+.tkwatchdog-status {
+	align-items: center;
+	display: inline-flex;
+	font-weight: 600;
+	gap: 6px;
+	margin-right: 4px;
+}
+
+.tkwatchdog-status .tkwatchdog-dot { height: 10px; width: 10px; }
+
+.tkwatchdog-when { color: #50575e; white-space: nowrap; width: 1%; }
+
+.tkwatchdog-tag {
+	background: #f0f0f1;
+	border-radius: 3px;
+	color: #50575e;
+	font-size: 12px;
+	padding: 1px 6px;
+	white-space: nowrap;
+}
+
+.tkwatchdog-log-opened .tkwatchdog-tag,
+.tkwatchdog-log-changed .tkwatchdog-tag { background: #fcf0f1; color: #8a2424; }
+.tkwatchdog-log-resolved .tkwatchdog-tag { background: #edfaef; color: #005c12; }
+
+.tkwatchdog-more { margin-top: 6px; }
+.tkwatchdog-more summary { color: #2271b1; cursor: pointer; }
+.tkwatchdog-detail { overflow-wrap: anywhere; }
+
+.tkwatchdog-choice { display: inline-block; margin: 0 16px 6px 0; min-width: 190px; }
+
+.tkwatchdog-feedback { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1000px; }
+.tkwatchdog-feedback a { align-items: center; display: inline-flex; gap: 4px; text-decoration: none; }
+
+/* Narrow screens: one check per block instead of three squeezed columns. */
+@media screen and (max-width: 782px) {
+	.tkwatchdog-card { padding: 8px 12px 16px; }
+
+	.tkwatchdog-checks thead { display: none; }
+
+	.tkwatchdog-checks tr,
+	.tkwatchdog-checks th[scope="row"],
+	.tkwatchdog-checks td {
+		display: block;
+		width: auto;
+	}
+
+	.tkwatchdog-checks th[scope="row"] { padding-bottom: 0; }
+	.tkwatchdog-checks td { padding-top: 4px; }
+	.tkwatchdog-when { white-space: normal; width: auto; }
+
+	.tkwatchdog-history tr { display: block; padding: 6px 0; }
+	.tkwatchdog-history td { display: block; padding-bottom: 0; padding-top: 2px; width: auto; }
+
+	.tkwatchdog-choice { display: block; margin: 0 0 10px; min-width: 0; }
+}
