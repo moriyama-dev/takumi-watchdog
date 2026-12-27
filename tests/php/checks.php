@@ -347,6 +347,34 @@ file_put_contents( $uploads['basedir'] . '/index.php', "<?php // Silence is gold
 file_put_contents( $uploads['basedir'] . '/2026/12/photo.jpg', 'not really a photo' );
 $entry = t_check( 'uploads_php' );
 t_eq( 'uploads: images and a one-line index.php are fine', array( $entry['status'], $entry['summary'] ), array( 'ok', 'No PHP file in the uploads folder.' ) );
+// The placeholders plugins really leave behind: a header and nothing else, a guard, an empty file.
+wp_mkdir_p( $uploads['basedir'] . '/tkwd-logs' );
+wp_mkdir_p( $uploads['basedir'] . '/tkwd-cache' );
+wp_mkdir_p( $uploads['basedir'] . '/tkwd-empty' );
+file_put_contents( $uploads['basedir'] . '/tkwd-logs/index.php', "<?php\nheader( \$_SERVER['SERVER_PROTOCOL'] . ' 404 Not Found' );\nheader( 'Status: 404 Not Found' );\n" );
+file_put_contents( $uploads['basedir'] . '/tkwd-cache/index.php', "<?php\n/**\n * Nothing to see here.\n */\nif ( ! defined( 'ABSPATH' ) ) {\n\texit;\n}\n" );
+file_put_contents( $uploads['basedir'] . '/tkwd-empty/index.php', '' );
+$entry = t_check( 'uploads_php' );
+t_eq( 'uploads: an index.php that only sends a header, stops, or is empty is a placeholder too', array( $entry['status'], $entry['summary'] ), array( 'ok', 'No PHP file in the uploads folder.' ) );
+// A file that small can still run whatever it is sent.
+$tkwd_small = array(
+	'runs what is posted to it'             => "<?php @eval(\$_POST['x']);",
+	'includes another file after a comment' => "<?php // Silence is golden.\ninclude \$_SERVER['DOCUMENT_ROOT'] . '/x.jpg';\n",
+	'builds a function name from pieces'    => "<?php \$f = 'sys' . 'tem'; \$f( 'id' );",
+	'calls a function named by the request' => "<?php \$_SERVER['HTTP_A']( \$_SERVER['HTTP_B'] );",
+	'calls a text value as a function'      => "<?php header( 'X: 1' ); 'system'( 'id' );",
+	'prints something'                      => "<?php echo 'tkwd';",
+);
+foreach ( $tkwd_small as $tkwd_what => $tkwd_code ) {
+	file_put_contents( $uploads['basedir'] . '/tkwd-logs/index.php', $tkwd_code );
+	$entry = t_check( 'uploads_php' );
+	t_eq( 'uploads: a small index.php is reported when it ' . $tkwd_what, array( $entry['status'], $entry['summary'] ), array( 'warning', '1 PHP file found in the uploads folder' ) );
+}
+t_has( 'uploads: and it is named', $entry['detail'], 'tkwd-logs/index.php' );
+foreach ( array( 'tkwd-logs', 'tkwd-cache', 'tkwd-empty' ) as $tkwd_folder ) {
+	unlink( $uploads['basedir'] . '/' . $tkwd_folder . '/index.php' );
+	rmdir( $uploads['basedir'] . '/' . $tkwd_folder );
+}
 file_put_contents( $uploads['basedir'] . '/2026/12/photo.PHP', "<?php echo 'tkwd';\n" );
 file_put_contents( $uploads['basedir'] . '/shell.phtml', "<?php echo 'tkwd';\n" );
 $entry = t_check( 'uploads_php' );

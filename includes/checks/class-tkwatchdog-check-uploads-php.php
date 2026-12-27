@@ -7,8 +7,10 @@
  * through a hole in a plugin usually lands here.
  *
  * Some plugins put PHP files of their own in the folder, so a finding is
- * a reason to look, not proof of a break-in. The one-line index.php that
- * plugins leave behind to hide a folder's listing is not counted.
+ * a reason to look, not proof of a break-in. The index.php that plugins
+ * leave behind to hide a folder's listing is not counted - but only when
+ * it really does nothing: a small index.php that runs code is reported
+ * like any other file.
  *
  * A large uploads folder is read a few top-level folders at a time.
  *
@@ -32,6 +34,12 @@ class TKWatchdog_Check_Uploads_Php extends TKWatchdog_Check {
 
 	const MAX_FOUND  = 200;
 	const MAX_LISTED = 15;
+
+	/** An index.php larger than this many bytes is never taken for a placeholder. */
+	const PLACEHOLDER_BYTES = 4096;
+
+	/** The only functions a placeholder index.php may call. */
+	const PLACEHOLDER_CALLS = array( 'header', 'http_response_code', 'defined', 'true', 'false', 'null' );
 
 	public function id() {
 		return 'uploads_php';
@@ -187,8 +195,7 @@ class TKWatchdog_Check_Uploads_Php extends TKWatchdog_Check {
 				if ( ! preg_match( self::PATTERN, $name ) || ! $file->isFile() ) {
 					continue;
 				}
-				// "<?php // Silence is golden." and its relatives.
-				if ( 'index.php' === strtolower( $name ) && $file->getSize() < 100 ) {
+				if ( 'index.php' === strtolower( $name ) && $this->is_placeholder( $file->getPathname(), (int) $file->getSize() ) ) {
 					continue;
 				}
 				$relative = ltrim( str_replace( '\\', '/', substr( $file->getPathname(), strlen( $base ) ) ), '/' );
@@ -205,6 +212,76 @@ class TKWatchdog_Check_Uploads_Php extends TKWatchdog_Check {
 		} catch ( Exception $e ) {
 			unset( $e );
 			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Is this index.php one of the placeholders that hide a folder's listing?
+	 *
+	 * "<?php // Silence is golden." is the best known one. Others send a
+	 * "not found" header, or stop when WordPress is not loaded. What they
+	 * have in common is that they cannot do anything else, and that is what
+	 * is tested here: the file may hold comments, header(), exit and plain
+	 * text values. A variable, an assignment, an include or any other
+	 * function call means it is not a placeholder, however small it is.
+	 * That includes a call whose name is not written out, such as
+	 * $_SERVER['HTTP_X']( ... ) or 'system'( ... ): a bracket may only open
+	 * after one of the allowed names.
+	 *
+	 * @param string $path Full path of the file.
+	 * @param int    $size Its size in bytes.
+	 * @return bool
+	 */
+	private function is_placeholder( $path, $size ) {
+		if ( 0 === $size ) {
+			return true;
+		}
+		if ( $size > self::PLACEHOLDER_BYTES || ! function_exists( 'token_get_all' ) || ! is_readable( $path ) ) {
+			return false;
+		}
+
+		// The source without its comments. An empty answer means it could not be read.
+		$code = php_strip_whitespace( $path );
+		if ( '' === $code ) {
+			return false;
+		}
+
+		$harmless = array( T_OPEN_TAG, T_CLOSE_TAG, T_EXIT, T_RETURN, T_IF, T_BOOLEAN_OR, T_BOOLEAN_AND, T_LOGICAL_OR, T_LOGICAL_AND, T_CONSTANT_ENCAPSED_STRING, T_LNUMBER );
+		$may_open = array( T_EXIT, T_IF, T_BOOLEAN_OR, T_BOOLEAN_AND, T_LOGICAL_OR, T_LOGICAL_AND, T_STRING, '(', '!', '.', ',' );
+		$previous = null;
+
+		foreach ( token_get_all( $code ) as $token ) {
+			$type = is_array( $token ) ? $token[0] : $token;
+			if ( T_WHITESPACE === $type || T_COMMENT === $type || T_DOC_COMMENT === $type ) {
+				continue;
+			}
+
+			if ( ! is_array( $token ) ) {
+				if ( false === strpos( '();.,![]{}', $token ) ) {
+					return false;
+				}
+				if ( '(' === $token && ! in_array( $previous, $may_open, true ) ) {
+					return false;
+				}
+			} elseif ( T_STRING === $type ) {
+				if ( ! in_array( strtolower( $token[1] ), self::PLACEHOLDER_CALLS, true ) ) {
+					return false;
+				}
+			} elseif ( T_VARIABLE === $type ) {
+				if ( '$_SERVER' !== $token[1] ) {
+					return false;
+				}
+			} elseif ( T_INLINE_HTML === $type ) {
+				if ( '' !== trim( $token[1] ) ) {
+					return false;
+				}
+				continue;
+			} elseif ( ! in_array( $type, $harmless, true ) ) {
+				return false;
+			}
+
+			$previous = $type;
 		}
 		return true;
 	}
