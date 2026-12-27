@@ -204,7 +204,7 @@ Slack・Discord・Google Chat 以外の送り先には、次の JSON を送り�
 ## WP-CLI
 
 ```bash
-wp takumi-watchdog status                  # それぞれの検査が、最後に何を見つけたか
+wp takumi-watchdog status                  # それぞれの検査が、最後に何を見つけたかと、その時刻（サイトの時刻）
 wp takumi-watchdog status --format=json
 wp takumi-watchdog check                   # いますぐ全部の検査をする。お知らせもいつもどおり送る
 wp takumi-watchdog check pages certificate # 指定した検査だけ
@@ -293,7 +293,7 @@ add_filter( 'tkwatchdog_disk_free', function ( $free ) {
 
 ```bash
 bin/dev-site.sh up      # WordPress 7.2、PHP 8.3、MySQL 8.0
-bin/dev-site.sh test    # 通しのテスト 352 件
+bin/dev-site.sh test    # 通しのテスト 354 件
 bin/dev-site.sh check   # Plugin Check と debug.log
 bin/dev-site.sh down    # 作ったものを全部消す
 ```

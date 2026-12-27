@@ -19,6 +19,9 @@ class TKWatchdog_CLI {
 	/**
 	 * Shows what every check found the last time it ran.
 	 *
+	 * The "checked" column is in the site's timezone, the one the settings
+	 * screen uses, followed by its offset from UTC.
+	 *
 	 * ## OPTIONS
 	 *
 	 * [--format=<format>]
@@ -44,7 +47,7 @@ class TKWatchdog_CLI {
 				'status'  => '' !== $entry['status'] ? $entry['status'] : 'unknown',
 				'problem' => $entry['incident'] ? 'open' : '',
 				'alerts'  => TKWatchdog_Settings::muted( $id ) ? 'off' : 'on',
-				'checked' => $entry['checked'] ? gmdate( 'Y-m-d H:i:s', (int) $entry['checked'] ) : '',
+				'checked' => $entry['checked'] ? wp_date( 'Y-m-d H:i:s P', (int) $entry['checked'] ) : '',
 				'result'  => '' !== $entry['note'] ? $entry['note'] : $entry['summary'],
 			);
 		}

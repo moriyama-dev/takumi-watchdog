@@ -281,6 +281,20 @@ test_cli() {
 	expect "wp takumi-watchdog status lists every check" "$(python3 -I -c 'import json,sys; print(len(json.load(sys.stdin)))' <<<"${out}")" "16"
 	expect "with the result of the ones that ran" "$(python3 -I -c 'import json,sys; print([r["status"] for r in json.load(sys.stdin) if r["check"]=="disk"][0])' <<<"${out}")" "ok"
 
+	# The time of a check is given on the site's clock. A site nine hours
+	# ahead of UTC shows the difference.
+	local zone at
+	zone="$(wp_cli option get timezone_string 2>/dev/null || true)"
+	wp_cli option update timezone_string 'Asia/Tokyo' >/dev/null 2>&1
+	at="$(wp_php "echo t_entry( 'disk' )['checked'];")"
+	out="$(wp_cli takumi-watchdog status --format=json 2>/dev/null)"
+	expect "the time of a check is the site's own, with its offset from UTC" \
+		"$(python3 -I -c 'import json,sys; print([r["checked"] for r in json.load(sys.stdin) if r["check"]=="disk"][0])' <<<"${out}")" \
+		"$(TZ=Asia/Tokyo date -d "@${at}" '+%Y-%m-%d %H:%M:%S +09:00')"
+	expect "a check that has not run yet has no time" \
+		"$(python3 -I -c 'import json,sys; print(repr([r["checked"] for r in json.load(sys.stdin) if r["check"]=="pages"][0]))' <<<"${out}")" "''"
+	wp_cli option update timezone_string "${zone}" >/dev/null 2>&1
+
 	wp_php "t_flag( 'disk_free', 100 * MB_IN_BYTES );" >/dev/null
 	out="$(wp_cli takumi-watchdog check disk 2>&1)" && code=0 || code=$?
 	expect "exit status 2 while a critical problem is open" "${code}" "2"

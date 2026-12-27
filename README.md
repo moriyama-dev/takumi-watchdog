@@ -202,7 +202,7 @@ Anything other than Slack, Discord and Google Chat receives this JSON:
 ## WP-CLI
 
 ```bash
-wp takumi-watchdog status                  # what every check found the last time it ran
+wp takumi-watchdog status                  # what every check found the last time it ran, and when (site time)
 wp takumi-watchdog status --format=json
 wp takumi-watchdog check                   # run every check now; alerts are sent as usual
 wp takumi-watchdog check pages certificate # only these
@@ -289,7 +289,7 @@ add_filter( 'tkwatchdog_disk_free', function ( $free ) {
 
 ```bash
 bin/dev-site.sh up      # WordPress 7.2, PHP 8.3, MySQL 8.0
-bin/dev-site.sh test    # 352 end-to-end checks
+bin/dev-site.sh test    # 354 end-to-end checks
 bin/dev-site.sh check   # Plugin Check, and debug.log
 bin/dev-site.sh down    # remove everything it created
 ```
