@@ -58,6 +58,11 @@ class TKWatchdog_Check_Response_Time extends TKWatchdog_Check {
 		$shown = number_format_i18n( $seconds, 1 );
 		$data  = array( 'seconds' => round( $seconds, 2 ) );
 
+		if ( $seconds < 0.1 ) {
+			// "0.0 seconds" would read as if nothing had been measured.
+			return $this->ok( __( 'The home page took less than a tenth of a second.', 'takumi-watchdog' ), $data );
+		}
+
 		if ( $seconds <= $limit ) {
 			/* translators: %s: number of seconds, e.g. 0.4 */
 			return $this->ok( sprintf( __( 'The home page took %s seconds.', 'takumi-watchdog' ), $shown ), $data );

@@ -96,8 +96,16 @@ class TKWatchdog_Fatals {
 		$file    = isset( $error['file'] ) ? (string) $error['file'] : '';
 		$line    = isset( $error['line'] ) ? (int) $error['line'] : 0;
 		$message = self::clean_message( isset( $error['message'] ) ? (string) $error['message'] : '' );
-		$key     = md5( $error['type'] . '|' . $file . '|' . $line . '|' . preg_replace( '/\d+/', '#', $message ) );
-		$now     = time();
+
+		// PHP ends the message of an uncaught exception with "in <file>:<line>".
+		// The place is kept, and shown, on its own.
+		$place = ' in ' . self::short_path( $file ) . ':' . $line;
+		if ( strlen( $message ) > strlen( $place ) && substr( $message, -strlen( $place ) ) === $place ) {
+			$message = substr( $message, 0, -strlen( $place ) );
+		}
+
+		$key = md5( $error['type'] . '|' . $file . '|' . $line . '|' . preg_replace( '/\d+/', '#', $message ) );
+		$now = time();
 
 		$all = self::all();
 		$new = ! isset( $all[ $key ] ) || $all[ $key ]['last'] < $now - DAY_IN_SECONDS;

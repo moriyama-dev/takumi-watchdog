@@ -123,6 +123,7 @@ t_refresh();
 $fatals = array_values( TKWatchdog_Fatals::all() );
 t_eq( 'errors: the fatal error is written down', count( $fatals ), 1 );
 t_has( 'errors: with its message', $fatals[0]['message'], 'tkwd test fatal alpha' );
+t_eq( 'errors: the place is not repeated inside the message', false !== strpos( $fatals[0]['message'], 'tkwd-fixture-crash.php' ), false );
 t_eq( 'errors: its place', $fatals[0]['file'], 'wp-content/plugins/tkwd-fixture-crash/tkwd-fixture-crash.php' );
 t_eq( 'errors: and whose it is', $fatals[0]['source'], array( 'type' => 'plugin', 'slug' => 'tkwd-fixture-crash' ) );
 t_eq( 'errors: the alert goes out at once, from the dying request', count( t_mails() ), 1 );

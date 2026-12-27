@@ -239,9 +239,35 @@ class TKWatchdog_Admin {
 		return $timestamp ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $timestamp ) : '';
 	}
 
+	/**
+	 * How long ago, in this plugin's own words.
+	 *
+	 * human_time_diff() answers in the language of the site. On a site whose
+	 * language this plugin has no translation for, that gave half-translated
+	 * lines such as "3分 ago".
+	 *
+	 * @param int $timestamp Unix time.
+	 * @return string
+	 */
 	private static function ago( $timestamp ) {
-		/* translators: %s: length of time, e.g. "5 mins" */
-		return sprintf( __( '%s ago', 'takumi-watchdog' ), human_time_diff( (int) $timestamp ) );
+		$seconds = max( 0, time() - (int) $timestamp );
+
+		if ( $seconds < MINUTE_IN_SECONDS ) {
+			return __( 'just now', 'takumi-watchdog' );
+		}
+		if ( $seconds < HOUR_IN_SECONDS ) {
+			$count = max( 1, (int) round( $seconds / MINUTE_IN_SECONDS ) );
+			/* translators: %d: number of minutes */
+			return sprintf( _n( '%d minute ago', '%d minutes ago', $count, 'takumi-watchdog' ), $count );
+		}
+		if ( $seconds < DAY_IN_SECONDS ) {
+			$count = max( 1, (int) round( $seconds / HOUR_IN_SECONDS ) );
+			/* translators: %d: number of hours */
+			return sprintf( _n( '%d hour ago', '%d hours ago', $count, 'takumi-watchdog' ), $count );
+		}
+		$count = max( 1, (int) round( $seconds / DAY_IN_SECONDS ) );
+		/* translators: %d: number of days */
+		return sprintf( _n( '%d day ago', '%d days ago', $count, 'takumi-watchdog' ), $count );
 	}
 
 	/**

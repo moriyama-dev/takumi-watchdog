@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T22:54:54+00:00\n"
+"POT-Creation-Date: 2026-12-26T18:55:18+00:00\n"
 "Project-Id-Version: Takumi Watchdog 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/takumi-watchdog\n"
 "X-Domain: takumi-watchdog\n"
@@ -246,7 +246,7 @@ msgstr ""
 #. translators: %d: number of entries not listed
 #: includes/checks/class-tkwatchdog-check-core-files.php:144
 #: includes/checks/class-tkwatchdog-check-php-errors.php:68
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:126
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:134
 #, php-format
 msgid "...and %d more."
 msgstr ""
@@ -607,23 +607,27 @@ msgstr ""
 msgid "The home page did not answer, so there is no time to report. See \"Pages\"."
 msgstr ""
 
-#. translators: %s: number of seconds, e.g. 0.4
 #: includes/checks/class-tkwatchdog-check-response-time.php:63
+msgid "The home page took less than a tenth of a second."
+msgstr ""
+
+#. translators: %s: number of seconds, e.g. 0.4
+#: includes/checks/class-tkwatchdog-check-response-time.php:68
 #, php-format
 msgid "The home page took %s seconds."
 msgstr ""
 
 #. translators: 1: number of seconds, e.g. 7.2, 2: the limit in seconds
-#: includes/checks/class-tkwatchdog-check-response-time.php:69
+#: includes/checks/class-tkwatchdog-check-response-time.php:74
 #, php-format
 msgid "The home page takes %1$s seconds to load (limit: %2$d)"
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-response-time.php:70
+#: includes/checks/class-tkwatchdog-check-response-time.php:75
 msgid "Measured from the server itself, several times in a row. It is the time the server needs to produce the page, before any network delay is added."
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-response-time.php:71
+#: includes/checks/class-tkwatchdog-check-response-time.php:76
 msgid "Usual causes: a plugin doing slow work on every page, a slow database, or a server short of memory or CPU. If the site uses a page cache, check that it is still switched on."
 msgstr ""
 
@@ -689,37 +693,37 @@ msgstr ""
 msgid "If the site is live, untick the box under Settings > Reading. If it is not meant to be found yet, switch off the alerts for this check."
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-site-health.php:53
+#: includes/checks/class-tkwatchdog-check-site-health.php:59
 msgid "Site Health"
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-site-health.php:57
+#: includes/checks/class-tkwatchdog-check-site-health.php:63
 msgid "WordPress's own tests under Tools > Site Health show no critical issue."
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-site-health.php:123
+#: includes/checks/class-tkwatchdog-check-site-health.php:129
 msgid "Waiting for WordPress to finish its own tests. They run in the background."
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/checks/class-tkwatchdog-check-site-health.php:140
+#: includes/checks/class-tkwatchdog-check-site-health.php:146
 #, php-format
 msgid "No critical issue when WordPress last ran its tests, on %s."
 msgstr ""
 
 #. translators: %s: title of a Site Health test result
-#: includes/checks/class-tkwatchdog-check-site-health.php:159
+#: includes/checks/class-tkwatchdog-check-site-health.php:165
 #, php-format
 msgid "Site Health: %s"
 msgstr ""
 
 #. translators: %d: number of issues
-#: includes/checks/class-tkwatchdog-check-site-health.php:164
+#: includes/checks/class-tkwatchdog-check-site-health.php:170
 #, php-format
 msgid "Site Health shows %d critical issues"
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-site-health.php:168
+#: includes/checks/class-tkwatchdog-check-site-health.php:174
 msgid "Tools > Site Health explains each issue and what to do about it. Most of them are for your host to fix."
 msgstr ""
 
@@ -756,7 +760,7 @@ msgid "Install the theme again, from a backup or from where you got it. If it is
 msgstr ""
 
 #: includes/checks/class-tkwatchdog-check-updates.php:29
-#: includes/class-tkwatchdog-admin.php:504
+#: includes/class-tkwatchdog-admin.php:530
 msgid "Updates"
 msgstr ""
 
@@ -828,47 +832,47 @@ msgstr ""
 msgid "Theme: %1$s %2$s -> %3$s"
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:41
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:49
 msgid "Uploads folder"
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:45
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:53
 msgid "The uploads folder holds no PHP files. Scripts planted through a security hole usually end up there."
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:60
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:68
 msgid "There is no uploads folder yet."
 msgstr ""
 
 #. translators: 1: number of folders read, 2: number of folders in total
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:97
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:105
 #, php-format
 msgid "Still reading the uploads folder: %1$d of %2$d folders so far. It continues with the next run."
 msgstr ""
 
 #. translators: %s: list of folder names
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:114
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:122
 #, php-format
 msgid "Too large to read completely: %s."
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:120
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:128
 msgid "No PHP file in the uploads folder."
 msgstr ""
 
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:128
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:136
 msgid "The paths are relative to the uploads folder. That folder is meant for images and documents. Some plugins keep PHP files of their own there, but so do scripts planted through a security hole."
 msgstr ""
 
 #. translators: %d: number of files
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:133
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:141
 #, php-format
 msgid "%d PHP file found in the uploads folder"
 msgid_plural "%d PHP files found in the uploads folder"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/checks/class-tkwatchdog-check-uploads-php.php:135
+#: includes/checks/class-tkwatchdog-check-uploads-php.php:143
 msgid "Look at where each file is and when it was changed. If it sits in a folder named after a plugin you use, it is probably that plugin's. If you cannot tell where it came from, do not open it in the browser: download it, have it looked at, and treat the site as broken into until you know."
 msgstr ""
 
@@ -954,14 +958,36 @@ msgstr ""
 msgid "The webhook did not take the test message: %s"
 msgstr ""
 
-#. translators: %s: length of time, e.g. "5 mins"
-#: includes/class-tkwatchdog-admin.php:244
-#, php-format
-msgid "%s ago"
+#: includes/class-tkwatchdog-admin.php:256
+msgid "just now"
 msgstr ""
 
+#. translators: %d: number of minutes
+#: includes/class-tkwatchdog-admin.php:261
+#, php-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours
+#: includes/class-tkwatchdog-admin.php:266
+#, php-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#: includes/class-tkwatchdog-admin.php:270
+#, php-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %d: number of problems
-#: includes/class-tkwatchdog-admin.php:273
+#: includes/class-tkwatchdog-admin.php:299
 #, php-format
 msgid "%d problem needs attention now"
 msgid_plural "%d problems need attention now"
@@ -969,360 +995,360 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of problems
-#: includes/class-tkwatchdog-admin.php:277
+#: includes/class-tkwatchdog-admin.php:303
 #, php-format
 msgid "%d problem to look at"
 msgid_plural "%d problems to look at"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-tkwatchdog-admin.php:280
+#: includes/class-tkwatchdog-admin.php:306
 msgid "The first checks are about to run"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:283
+#: includes/class-tkwatchdog-admin.php:309
 msgid "No problem found"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:292
+#: includes/class-tkwatchdog-admin.php:318
 msgid "started by WP-Cron"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:293
+#: includes/class-tkwatchdog-admin.php:319
 msgid "started by the plugin itself, because WP-Cron did not"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:294
+#: includes/class-tkwatchdog-admin.php:320
 msgid "a short run at the end of a visit, because nothing else worked"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:295
+#: includes/class-tkwatchdog-admin.php:321
 msgid "started by hand"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:296
+#: includes/class-tkwatchdog-admin.php:322
 msgid "started from the command line"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:299
-#: includes/class-tkwatchdog-admin.php:301
+#: includes/class-tkwatchdog-admin.php:325
+#: includes/class-tkwatchdog-admin.php:327
 msgid "Last run"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:301
+#: includes/class-tkwatchdog-admin.php:327
 msgid "Not yet. The first one starts within a few minutes."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:303
+#: includes/class-tkwatchdog-admin.php:329
 msgid "Alerts go to"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:304
+#: includes/class-tkwatchdog-admin.php:330
 msgid "webhook"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:306
+#: includes/class-tkwatchdog-admin.php:332
 msgid "Not counted"
 msgstr ""
 
 #. translators: %d: number of problems
-#: includes/class-tkwatchdog-admin.php:308
+#: includes/class-tkwatchdog-admin.php:334
 #, php-format
 msgid "%d finding of a check whose alerts are switched off"
 msgid_plural "%d findings of checks whose alerts are switched off"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-tkwatchdog-admin.php:314
+#: includes/class-tkwatchdog-admin.php:340
 msgid "Waiting"
 msgstr ""
 
 #. translators: %d: number of emails
-#: includes/class-tkwatchdog-admin.php:316
+#: includes/class-tkwatchdog-admin.php:342
 #, php-format
 msgid "%d alert could not be emailed and will be tried again"
 msgid_plural "%d alerts could not be emailed and will be tried again"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-tkwatchdog-admin.php:321
-#: includes/class-tkwatchdog-admin.php:466
+#: includes/class-tkwatchdog-admin.php:347
+#: includes/class-tkwatchdog-admin.php:492
 msgid "Webhook"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:331
+#: includes/class-tkwatchdog-admin.php:357
 msgid "Check everything now"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:332
+#: includes/class-tkwatchdog-admin.php:358
 msgid "Send a test alert"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:334
+#: includes/class-tkwatchdog-admin.php:360
 msgid "The checks run by themselves every five minutes; the slower ones less often. Alerts are sent when a problem starts and when it ends, not in between."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:344
+#: includes/class-tkwatchdog-admin.php:370
 msgid "Checks"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:346
+#: includes/class-tkwatchdog-admin.php:372
 msgid "Check"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:347
+#: includes/class-tkwatchdog-admin.php:373
 msgid "Result"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:348
+#: includes/class-tkwatchdog-admin.php:374
 msgid "Checked"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:356
+#: includes/class-tkwatchdog-admin.php:382
 msgid "OK"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:357
+#: includes/class-tkwatchdog-admin.php:383
 msgid "Warning"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:358
+#: includes/class-tkwatchdog-admin.php:384
 msgid "Critical"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:359
+#: includes/class-tkwatchdog-admin.php:385
 msgid "Not checked yet"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:366
+#: includes/class-tkwatchdog-admin.php:392
 msgid "alerts off"
 msgstr ""
 
 #. translators: %s: date and time
-#: includes/class-tkwatchdog-admin.php:377
+#: includes/class-tkwatchdog-admin.php:403
 #, php-format
 msgid "Since %s"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:379
+#: includes/class-tkwatchdog-admin.php:405
 msgid "Seen once. It counts as a problem if it is still there at the next check."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:385
+#: includes/class-tkwatchdog-admin.php:411
 msgid "Details and what to do"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:390
+#: includes/class-tkwatchdog-admin.php:416
 msgid "What to do:"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:408
+#: includes/class-tkwatchdog-admin.php:434
 msgid "Recent history"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:410
+#: includes/class-tkwatchdog-admin.php:436
 msgid "Nothing has happened yet."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:415
+#: includes/class-tkwatchdog-admin.php:441
 msgid "Problem"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:416
+#: includes/class-tkwatchdog-admin.php:442
 #: includes/class-tkwatchdog-notifier.php:321
 msgid "Got worse"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:417
+#: includes/class-tkwatchdog-admin.php:443
 #: includes/class-tkwatchdog-notifier.php:346
 msgid "Resolved"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:418
+#: includes/class-tkwatchdog-admin.php:444
 msgid "Change"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:451
+#: includes/class-tkwatchdog-admin.php:477
 msgid "Alerts"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:454
+#: includes/class-tkwatchdog-admin.php:480
 msgid "Email addresses"
 msgstr ""
 
 #. translators: 1: number of addresses, 2: email address
-#: includes/class-tkwatchdog-admin.php:459
+#: includes/class-tkwatchdog-admin.php:485
 #, php-format
 msgid "One per line, up to %1$d. Leave empty to use the site's administration email address (%2$s)."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:468
+#: includes/class-tkwatchdog-admin.php:494
 msgid "Optional. Every alert is also posted to this address: an incoming webhook of Slack, Discord or Google Chat, an ntfy topic, or a script of your own. It keeps working when the site cannot send email."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:469
+#: includes/class-tkwatchdog-admin.php:495
 msgid "Send JSON (Slack, Discord, Google Chat and most others)"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:470
+#: includes/class-tkwatchdog-admin.php:496
 msgid "Send plain text (ntfy)"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:473
+#: includes/class-tkwatchdog-admin.php:499
 msgid "When a problem ends"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:474
+#: includes/class-tkwatchdog-admin.php:500
 msgid "Send a message that it is resolved"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:477
+#: includes/class-tkwatchdog-admin.php:503
 msgid "While a problem stays open"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:478
+#: includes/class-tkwatchdog-admin.php:504
 msgid "days between reminders"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:479
+#: includes/class-tkwatchdog-admin.php:505
 msgid "0 for no reminders."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:486
+#: includes/class-tkwatchdog-admin.php:512
 msgid "What to check"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:489
+#: includes/class-tkwatchdog-admin.php:515
 msgid "Pages besides the home page"
 msgstr ""
 
 #. translators: %d: number of pages
-#: includes/class-tkwatchdog-admin.php:494
+#: includes/class-tkwatchdog-admin.php:520
 #, php-format
 msgid "One per line, up to %d: the path of a page that must keep working, such as the contact form or the checkout. To make sure the page shows what it should, add a vertical bar and a few words that are always on it."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:500
+#: includes/class-tkwatchdog-admin.php:526
 msgid "Slow"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:501
+#: includes/class-tkwatchdog-admin.php:527
 msgid "when the home page takes more than"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:501
+#: includes/class-tkwatchdog-admin.php:527
 msgid "seconds, three times in a row"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:505
+#: includes/class-tkwatchdog-admin.php:531
 msgid "are overdue after waiting"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:505
+#: includes/class-tkwatchdog-admin.php:531
 msgid "days"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:508
-#: includes/class-tkwatchdog-admin.php:509
+#: includes/class-tkwatchdog-admin.php:534
+#: includes/class-tkwatchdog-admin.php:535
 msgid "Send alerts for"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:514
+#: includes/class-tkwatchdog-admin.php:540
 msgid "A check without a tick is still carried out and shown above. It just does not send anything."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:521
+#: includes/class-tkwatchdog-admin.php:547
 msgid "When the whole site is down"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:522
+#: includes/class-tkwatchdog-admin.php:548
 msgid "A plugin runs inside the site. When the server is off or the database is gone, the plugin is gone too and cannot send anything. For that case, something outside has to watch. Either of these two does it; neither is required."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:525
+#: includes/class-tkwatchdog-admin.php:551
 msgid "Heartbeat"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:527
+#: includes/class-tkwatchdog-admin.php:553
 msgid "Optional. The site requests this address after every run, about every five minutes. Use the \"ping\" address of a service that raises an alarm when the requests stop - Healthchecks.io, Uptime Kuma, Better Stack and others have one. Sites with few visitors miss beats; give the service a grace time of an hour, or use the status address below."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:528
+#: includes/class-tkwatchdog-admin.php:554
 msgid "Stop the heartbeat while a critical problem is open, so that the service raises its alarm for those too"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:531
+#: includes/class-tkwatchdog-admin.php:557
 msgid "held back, because a critical problem is open"
 msgstr ""
 
 #. translators: %s: HTTP status code
-#: includes/class-tkwatchdog-admin.php:534
+#: includes/class-tkwatchdog-admin.php:560
 #, php-format
 msgid "answered with HTTP %s"
 msgstr ""
 
 #. translators: %s: error message
-#: includes/class-tkwatchdog-admin.php:537
+#: includes/class-tkwatchdog-admin.php:563
 #, php-format
 msgid "failed: %s"
 msgstr ""
 
 #. translators: 1: date and time, 2: what happened
-#: includes/class-tkwatchdog-admin.php:540
+#: includes/class-tkwatchdog-admin.php:566
 #, php-format
 msgid "Last heartbeat: %1$s - %2$s"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:544
+#: includes/class-tkwatchdog-admin.php:570
 msgid "Status address"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:546
+#: includes/class-tkwatchdog-admin.php:572
 msgid "Give this address to an uptime monitor (UptimeRobot, Uptime Kuma and the like) instead of the home page. It answers with HTTP 200 while all is well, and with HTTP 503 while a critical problem is open. If the site is down, it does not answer at all - and the monitor tells you. Each request from the monitor also wakes the site, which keeps the checks running on a site with few visitors."
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:547
+#: includes/class-tkwatchdog-admin.php:573
 msgid "Make a new key (the address above stops working)"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:552
+#: includes/class-tkwatchdog-admin.php:578
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:575
+#: includes/class-tkwatchdog-admin.php:601
 msgid "What happened?"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:578
+#: includes/class-tkwatchdog-admin.php:604
 msgid "What did you expect?"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:581
-#: includes/class-tkwatchdog-admin.php:596
+#: includes/class-tkwatchdog-admin.php:607
+#: includes/class-tkwatchdog-admin.php:622
 msgid "Environment"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:590
+#: includes/class-tkwatchdog-admin.php:616
 msgid "What would you like Takumi Watchdog to do?"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:593
+#: includes/class-tkwatchdog-admin.php:619
 msgid "Why would it help?"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:606
+#: includes/class-tkwatchdog-admin.php:632
 msgid "Report a problem"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:607
+#: includes/class-tkwatchdog-admin.php:633
 msgid "Send a request"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:625
+#: includes/class-tkwatchdog-admin.php:651
 msgid "Language"
 msgstr ""
 
-#: includes/class-tkwatchdog-admin.php:626
+#: includes/class-tkwatchdog-admin.php:652
 msgid "Time"
 msgstr ""
 
@@ -1371,31 +1397,31 @@ msgid "The theme changed from %1$s to %2$s without anyone switching it. WordPres
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/class-tkwatchdog-events.php:293
+#: includes/class-tkwatchdog-events.php:300
 #, php-format
 msgid "The plugin %s was deleted."
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/class-tkwatchdog-events.php:298
+#: includes/class-tkwatchdog-events.php:305
 #, php-format
 msgid "The plugin %s was deactivated."
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/class-tkwatchdog-events.php:314
+#: includes/class-tkwatchdog-events.php:321
 #, php-format
 msgid "The plugin %s is no longer active, and its files are gone. Nobody removed it from the dashboard."
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/class-tkwatchdog-events.php:319
+#: includes/class-tkwatchdog-events.php:326
 #, php-format
 msgid "The plugin %s is no longer active, and nobody switched it off from the dashboard. WordPress deactivates a plugin by itself when an update of it fails."
 msgstr ""
 
 #. translators: %s: plugin file
-#: includes/class-tkwatchdog-events.php:340
+#: includes/class-tkwatchdog-events.php:347
 #, php-format
 msgid "The plugin %s is listed as active, but its files are missing, so it is not running."
 msgstr ""

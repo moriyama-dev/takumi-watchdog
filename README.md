@@ -289,7 +289,7 @@ add_filter( 'tkwatchdog_disk_free', function ( $free ) {
 
 ```bash
 bin/dev-site.sh up      # WordPress 7.2, PHP 8.3, MySQL 8.0
-bin/dev-site.sh test    # 341 end-to-end checks
+bin/dev-site.sh test    # 352 end-to-end checks
 bin/dev-site.sh check   # Plugin Check, and debug.log
 bin/dev-site.sh down    # remove everything it created
 ```
