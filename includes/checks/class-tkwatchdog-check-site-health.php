@@ -29,6 +29,11 @@ class TKWatchdog_Check_Site_Health extends TKWatchdog_Check {
 	/**
 	 * Site Health tests the watchdog covers in its own way, or that report
 	 * a choice rather than a fault.
+	 *
+	 * "plugin_theme_auto_updates" turns critical on every site where a plugin
+	 * or the host applies the updates instead of WordPress: it only says
+	 * that the "Enable auto-updates" links are still shown. Whether updates
+	 * really arrive is what the Updates check watches.
 	 */
 	const SKIP = array(
 		'scheduled_events',
@@ -38,6 +43,7 @@ class TKWatchdog_Check_Site_Health extends TKWatchdog_Check {
 		'plugin_version',
 		'theme_version',
 		'background_updates',
+		'plugin_theme_auto_updates',
 	);
 
 	/**

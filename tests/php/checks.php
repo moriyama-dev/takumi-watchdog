@@ -393,5 +393,14 @@ t_flag( 'health_fake', null );
 do_action( 'wp_site_health_scheduled_check' );
 $entry = t_check( 'site_health' );
 t_eq( 'health: gone when WordPress no longer reports it', array( $entry['status'], $entry['incident'] ), array( 'ok', null ) );
+// A plugin or the host applies the updates instead of WordPress. Site Health calls that critical.
+t_flag( 'updates_managed', 1 );
+do_action( 'wp_site_health_scheduled_check' );
+$saved = get_option( 'tkwatchdog_site_health' );
+t_ok( 'health: WordPress calls it critical when something else applies the updates', isset( $saved['critical']['plugin_theme_auto_updates'] ) );
+$entry = t_check( 'site_health' );
+t_eq( 'health: that is a choice and not a fault, so it is left out', array( $entry['status'], $entry['incident'] ), array( 'ok', null ) );
+t_flag( 'updates_managed', null );
+do_action( 'wp_site_health_scheduled_check' );
 
 t_reset();

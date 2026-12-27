@@ -283,6 +283,16 @@ add_filter(
 	}
 );
 
+// Something other than WordPress applies the updates, the way update
+// plugins and managed hosts arrange it: WordPress's own updater is told
+// to leave plugins alone.
+add_filter(
+	'auto_update_plugin',
+	static function ( $update ) {
+		return tkwd_flag( 'updates_managed' ) ? false : $update;
+	}
+);
+
 // ---------------------------------------------------------------------------
 // Time: move everything the plugin remembers into the past.
 // ---------------------------------------------------------------------------
